@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="day">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Arun Gatla — Hyderabad Architectural Portfolio</title>
+    <meta
+      name="description"
+      content="Arun Gatla — Full Stack & AI Engineer at Evernorth. An interactive Three.js architectural map of Hyderabad and its historic monuments."
+    />
+    <link
+      rel="icon"
+      type="image/svg+xml"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%231c1917'/%3E%3Ctext x='32' y='41' text-anchor='middle' font-family='Georgia,serif' font-size='26' fill='%23f5e6c8'%3EAG%3C/text%3E%3C/svg%3E"
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+  </head>
+  <body>
+    <div id="app">
+      <!-- Fullscreen 3D Hyderabad Canvas -->
+      <canvas id="webgl-canvas" aria-label="Interactive 3D architectural map of Hyderabad"></canvas>
+
+      <!-- Whisper-Soft Edge Framing Gradient -->
+      <div class="editorial-vignette" aria-hidden="true"></div>
+
+      <!-- Delicate Vertical-Stem Landmark Callouts -->
+      <div id="callout-layer" aria-label="Hyderabad landmarks"></div>
+
+      <!-- Minimal Transparent Top Bar -->
+      <header id="topbar">
+        <button class="brand" id="btn-home" type="button" title="Return to City Overview">
+          <span class="brand-mark">AG</span>
+          <span class="brand-copy">
+            <strong id="brand-name">Arun Gatla</strong>
+            <small id="brand-sub">Full Stack &amp; AI Engineer · Hyderabad</small>
+          </span>
+        </button>
+
+        <nav class="top-nav" aria-label="Primary">
+          <button type="button" data-section="about">About</button>
+          <button type="button" data-section="experience">Experience</button>
+          <button type="button" data-section="stack">Stack</button>
+          <button type="button" data-section="work">Work</button>
+          <button type="button" data-section="contact">Contact</button>
+        </nav>
+
+        <div class="top-actions">
+          <a
+            class="action-link"
+            id="btn-resume"
+            href="https://portfolio.arungatla.xyz/Arun%20Gatla%20Resume%20Updated-12.pdf"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            Resume ↗
+          </a>
+          <button
+            class="icon-btn"
+            id="btn-theme"
+            type="button"
+            aria-label="Toggle Golden Hour and Midnight mode"
+            title="Switch Golden Hour / Midnight (D)"
+          >
+            <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6">
+              <circle cx="12" cy="12" r="4.2" />
+              <path d="M12 2.5v2.2M12 19.3v2.2M4.9 4.9l1.6 1.6M17.5 17.5l1.6 1.6M2.5 12h2.2M19.3 12h2.2M4.9 19.1l1.6-1.6M17.5 6.5l1.6-1.6" />
+            </svg>
+            <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6">
+              <path d="M20.2 14.4A8.4 8.4 0 019.6 3.8a8.6 8.6 0 1010.6 10.6z" />
+            </svg>
+          </button>
+          <button
+            class="icon-btn"
+            id="btn-ui-toggle"
+            type="button"
+            aria-label="Toggle interface"
+            title="Toggle UI overlays (H)"
+          >
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6">
+              <path d="M2 12s3.8-6.5 10-6.5S22 12 22 12s-3.8 6.5-10 6.5S2 12 2 12z" />
+              <circle cx="12" cy="12" r="2.6" />
+            </svg>
+          </button>
+        </div>
+      </header>
+
+      <!-- Borderless Editorial Hero Overlay (Overview Only) -->
+      <section id="hero-overlay" aria-live="polite"></section>
+
+      <!-- On-Demand Collapsible Editorial Side Drawer -->
+      <aside id="editorial-drawer" class="hidden" aria-live="polite">
+        <div class="drawer-inner" id="drawer-body"></div>
+      </aside>
+
+      <!-- Slim Floating Bottom Landmark Chapter Rail -->
+      <nav id="chapter-rail" aria-label="Hyderabad landmarks tour">
+        <button class="rail-arrow" id="btn-prev-stop" type="button" aria-label="Previous landmark">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M15 6l-6 6 6 6" /></svg>
+        </button>
+        <div class="rail-stops" id="rail-stops"></div>
+        <button class="rail-arrow" id="btn-next-stop" type="button" aria-label="Next landmark">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M9 6l6 6-6 6" /></svg>
+        </button>
+      </nav>
+
+      <!-- Subtle Keyboard Legend -->
+      <div class="hint-chip" aria-hidden="true">Drag to orbit · Scroll to zoom · D Day/Night</div>
+
+      <!-- Toast -->
+      <div id="toast-root" aria-live="polite"></div>
+
+      <!-- Subtle Architectural Reveal Overlay -->
+      <div id="intro-veil">
+        <div class="veil-mark">
+          <span>HYDERABAD · 17.385° N, 78.487° E</span>
+          <strong>Arun Gatla</strong>
+        </div>
+      </div>
+    </div>
+
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>
